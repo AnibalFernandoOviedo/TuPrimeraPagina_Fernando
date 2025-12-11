@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    <h2>Publicar Nuevo Artículo</h2>
+    
+    <form action="" method="POST">
+        {% csrf_token %}
+        <table>
+            {{ formulario.as_table }}
+        </table>
+        <br>
+        <button type="submit">Publicar</button>
+    </form>
+{% endblock %}

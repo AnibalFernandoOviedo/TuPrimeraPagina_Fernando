@@ -1,0 +1,13 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    <h2>Buscar Autor</h2>
+    
+    <form action="{% url 'buscar_autor' %}" method="GET">
+        <table>
+            {{ formulario.as_table }}
+        </table>
+        <br>
+        <button type="submit">Buscar</button>
+    </form>
+{% endblock %}

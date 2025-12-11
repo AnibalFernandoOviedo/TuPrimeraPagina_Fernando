@@ -1,0 +1,21 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    <h2>Resultados de la Búsqueda</h2>
+
+    {% if resultados %}
+        <ul>
+            {% for autor in resultados %}
+                <li>
+                    <strong>{{ autor.nombre }} {{ autor.apellido }}</strong> 
+                    ({{ autor.profesion }})
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No se encontraron autores con ese nombre.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'buscar_autor' %}">Volver a buscar</a>
+{% endblock %}
