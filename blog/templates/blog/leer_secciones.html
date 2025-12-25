@@ -1,0 +1,38 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Secciones del Blog</h2>
+    <a href="{% url 'crear_seccion' %}" class="btn btn-primary">+ Nueva Sección</a>
+</div>
+<p style="color: #64748b;">Administra las categorías en las que se organizan tus artículos.</p>
+<hr>
+
+<div style="max-width: 600px; margin-top: 25px;">
+    <ul style="list-style: none; padding: 0;">
+        {% for s in secciones %}
+        <li style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <div>
+                <span style="color: var(--primary); font-weight: bold; font-size: 1.1rem;">#</span>
+                <span style="font-weight: 600; font-size: 1.1rem; color: var(--dark);">{{ s.nombre }}</span>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <a href="{% url 'eliminar_seccion' s.id %}" class="btn btn-danger" style="padding: 6px 15px; font-size: 0.8rem;" onclick="return confirm('¿Estás seguro de que deseas eliminar la sección #{{ s.nombre }}?')">
+                    Borrar
+                </a>
+            </div>
+        </li>
+        {% empty %}
+        <li style="text-align: center; padding: 40px; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 12px; color: #94a3b8;">
+            Aún no has creado ninguna sección.
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{% url 'inicio' %}" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">&larr; Volver al Inicio</a>
+</div>
+{% endblock %}
+```

@@ -1,0 +1,40 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Buzón de Mensajes</h2>
+    <span style="background: #4f46e5; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">
+        {{ mensajes.count }} Mensajes
+    </span>
+</div>
+<p style="color: #64748b;">Administración de mensajes recibidos de los usuarios.</p>
+<hr>
+
+<div style="margin-top: 25px;">
+    {% for m in mensajes %}
+    <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+            <div>
+                <strong style="color: #0f172a; font-size: 1.1rem;">{{ m.email }}</strong>
+                <div style="color: #64748b; font-size: 0.8rem;">Enviado el: {{ m.enviado_el|date:"d/m/Y H:i" }}</div>
+            </div>
+            <!-- Botón para borrar el mensaje -->
+            <a href="{% url 'eliminar_mensaje' m.id %}" class="btn btn-danger" style="font-size: 0.75rem; padding: 5px 10px;" onclick="return confirm('¿Eliminar este mensaje definitivamente?')">
+                Borrar
+            </a>
+        </div>
+        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; color: #334155; border-left: 4px solid #4f46e5; font-style: italic;">
+            "{{ m.texto }}"
+        </div>
+    </div>
+    {% empty %}
+    <div style="text-align: center; padding: 50px; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 12px;">
+        <p style="color: #94a3b8; font-size: 1.1rem;">Tu buzón está vacío.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{% url 'inicio' %}" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">&larr; Volver al Inicio</a>
+</div>
+{% endblock %}

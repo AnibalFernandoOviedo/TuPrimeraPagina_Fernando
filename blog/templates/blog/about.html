@@ -1,0 +1,20 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 20px;">
+    <h1>Acerca de Mí</h1>
+    <hr>
+    <p>Hola, soy <strong>Fernando</strong>.</p>
+    <p>Estudiante de Python en Coderhouse.</p>
+    <br>
+    <p>Este proyecto es el resultado final de mi cursada, donde aplico conocimientos de:</p>
+    <ul style="list-style: none; padding: 0;">
+        <li>✅ Django Framework</li>
+        <li>✅ Herencia de Templates</li>
+        <li>✅ Gestión de Usuarios</li>
+        <li>✅ Bases de Datos</li>
+    </ul>
+    <br>
+    <a href="{% url 'inicio' %}">Volver al Inicio</a>
+</div>
+{% endblock %}

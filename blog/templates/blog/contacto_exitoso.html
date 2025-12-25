@@ -1,0 +1,17 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 60px 20px;">
+    <!-- Icono de éxito -->
+    <div style="background: #ecfdf5; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <span style="font-size: 2.5rem;">✅</span>
+    </div>
+    
+    <h2 style="color: #065f46; font-weight: 800; margin-bottom: 10px;">¡Mensaje enviado con éxito!</h2>
+    <p style="color: #047857; margin-bottom: 30px;">Gracias por escribirnos. Te responderemos a la brevedad posible.</p>
+    
+    <a href="{% url 'inicio' %}" class="btn btn-primary">
+        Ir a la Página de Inicio
+    </a>
+</div>
+{% endblock %}

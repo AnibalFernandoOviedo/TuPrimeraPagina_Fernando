@@ -1,0 +1,24 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto; text-align: center;">
+    <h2>Crear Cuenta Nueva</h2>
+    <hr>
+    <br>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Mostramos el formulario de registro -->
+        <div style="text-align: left;">
+            {{ formulario.as_p }}
+        </div>
+        
+        <br>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Registrarse</button>
+    </form>
+
+    <br><br>
+    <p>¿Ya tienes cuenta? <a href="{% url 'login' %}" style="color: var(--primary); font-weight: bold;">Inicia sesión aquí</a></p>
+</div>
+{% endblock %}

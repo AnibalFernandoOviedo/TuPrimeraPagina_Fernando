@@ -1,0 +1,27 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    <h2 style="color: var(--dark); font-weight: 800; margin-bottom: 10px;">Contáctanos</h2>
+    <p style="color: var(--slate); margin-bottom: 25px;">¿Tienes alguna duda o sugerencia? Déjanos tu mensaje aquí abajo.</p>
+    
+    <div style="background: white; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 20px;">
+                <!-- Django genera aquí los campos automáticamente -->
+                {{ formulario.as_p }}
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">
+                Enviar Mensaje
+            </button>
+        </form>
+    </div>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{% url 'inicio' %}" style="color: var(--slate); text-decoration: none; font-size: 0.9rem;">&larr; Volver al Inicio</a>
+    </div>
+</div>
+{% endblock %}

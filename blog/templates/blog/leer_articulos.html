@@ -1,0 +1,47 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Gestión de Artículos</h2>
+    <a href="{% url 'crear_articulo' %}" class="btn btn-primary">+ Redactar Nuevo</a>
+</div>
+<p style="color: #64748b;">Desde este panel puedes administrar todas las publicaciones de tu blog.</p>
+<hr>
+
+<!-- Grilla de Artículos -->
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 25px;">
+    {% for art in articulos %}
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <h3 style="margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem;">{{ art.titulo }}</h3>
+            <p style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 12px;">📅 Publicado el: {{ art.fecha }}</p>
+            
+            <div style="color: #334155; font-size: 0.95rem; line-height: 1.6;">
+                <!-- Muestra solo las primeras 3 líneas del texto -->
+                <p style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0;">
+                    {{ art.texto }}
+                </p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 20px; display: flex; gap: 10px; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+            <a href="{% url 'editar_articulo' art.id %}" class="btn" style="background: #fbbf24; color: #78350f; flex: 1; text-align: center; font-size: 0.85rem;">
+                Editar
+            </a>
+            <a href="{% url 'eliminar_articulo' art.id %}" class="btn btn-danger" style="flex: 1; text-align: center; font-size: 0.85rem;" onclick="return confirm('¿Estás seguro de que deseas eliminar este artículo permanentemente?')">
+                Borrar
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div style="grid-column: 1/-1; text-align: center; padding: 60px; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 16px;">
+        <p style="color: #94a3b8; font-size: 1.1rem;">Todavía no has escrito ningún artículo.</p>
+        <a href="{% url 'crear_articulo' %}" style="color: var(--primary); font-weight: 600; text-decoration: none;">¡Crea tu primera publicación ahora! &rarr;</a>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 40px;">
+    <a href="{% url 'inicio' %}" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">&larr; Volver al Inicio</a>
+</div>
+{% endblock %}
